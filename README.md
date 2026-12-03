@@ -2,7 +2,7 @@
 
 Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，`<vault>/pdf/` 是排版稿。生成源在本地 `/root/hermes-ws/output/hemingway/`。
 
-**2 个 vault · 29 篇 · 142 页 · 26.2 MB**　·　另有 32 份 Markdown
+**2 个 vault · 29 篇 · 142 页 · 26.2 MB**　·　另有 30 份 Markdown
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 

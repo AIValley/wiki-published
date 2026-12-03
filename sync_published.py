@@ -136,7 +136,7 @@ def build_readme(repo, mapping, dry=False, excluded=frozenset()):
            "生成源在本地 `/root/hermes-ws/output/hemingway/`。\n",
            f"**{len(groups)} 个 vault · {sum(len(g) for g in groups.values())} 篇 · "
            f"{total_pages} 页 · {total_mb:.1f} MB**　·　另有 "
-           f"{sum(1 for n in mapping if n.endswith('.md'))} 份 Markdown\n",
+           f"{len(glob.glob(os.path.join(repo, '*', 'md', '*.md')))} 份 Markdown\n",
            "归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。\n"]
     for vault in [v for v in VAULT_ORDER if v in groups] + [v for v in groups if v not in VAULT_ORDER]:
         items = sorted(groups[vault], key=lambda r: r["name"])
