@@ -1,6 +1,9 @@
 {
  "12-actions-vs-5-actions-2026-12.md": "ai",
  "57-43-skills-split-2026-12.md": "ai",
+ "_excluded": [
+  "ontology"
+ ],
  "agent-bottleneck-foresight-2026-10.md": "ai",
  "alignment-is-a-clue-detector-2026-11.md": "ai",
  "build-not-buy-32pct-2026-11.md": "ai",
@@ -17,8 +20,8 @@
  "metr-stopwatch-2026-11.md": "ai",
  "multi-agent-failure-org-not-iq-2026-11.md": "ai",
  "nine-questions-audit-2026-11.md": "ai",
- "ontology-acceptance-card.md": "ai",
- "ontology-drawing-stage-2026-11.md": "ai",
+ "ontology-acceptance-card.md": "ontology",
+ "ontology-drawing-stage-2026-11.md": "ontology",
  "protocol-formats-not-semantics-2026-11.md": "ai",
  "rsi-landscape-survey-2026-11.md": "ai",
  "rsi-validation-bandwidth-2026-11.md": "ai",
