@@ -2,7 +2,7 @@
 
 Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，`<vault>/pdf/` 是排版稿。生成源在本地 `/root/hermes-ws/output/hemingway/`。
 
-**2 个 vault · 29 篇 · 142 页 · 26.2 MB**　·　另有 30 份 Markdown
+**3 个 vault · 31 篇 · 155 页 · 28.0 MB**　·　另有 32 份 Markdown
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
@@ -45,7 +45,12 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`mckinsey-89pct-misread-2026-10.pdf`](philosophy/pdf/mckinsey-89pct-misread-2026-10.pdf) | 89% 不是你以为的那个 89% | 3 | 609 KB |
 | [`stupidity-as-signal-2026-12.pdf`](philosophy/pdf/stupidity-as-signal-2026-12.pdf) | 真正的研究，从承认「我不知道」开始 | 4 | 925 KB |
 
-> `ontology` 不在本库存副本：已有独立公开仓库，成稿随该 vault 一起维护。
+## ontology（2 篇）
+
+| 文件 | 标题 | 页 | 大小 |
+|---|---|---|---|
+| [`ontology-acceptance-card.pdf`](ontology/pdf/ontology-acceptance-card.pdf) | 本体验收题卡 | 6 | 1104 KB |
+| [`ontology-drawing-stage-2026-11.pdf`](ontology/pdf/ontology-drawing-stage-2026-11.pdf) | 你的本体项目，为什么停在画图阶段 | 7 | 779 KB |
 
 ## 口径
 
