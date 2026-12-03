@@ -1,18 +1,27 @@
 #!/usr/bin/env python3
-"""把 hemingway 成稿（md + published PDF）同步到 AIValley/wiki-published 并推送。
+"""把 hemingway 成稿（md + published PDF）按 vault 归档到 AIValley/wiki-published。
 
 用法：
-    python3 sync_published.py                 # 同步 + 重新生成 README + commit + push
+    python3 sync_published.py                 # 同步 + 重建 README + commit + push
     python3 sync_published.py --dry-run       # 只打印将要同步的内容
-    python3 sync_published.py --repo /path    # 指定本地仓库路径
+    python3 sync_published.py --set 稿件.md=philosophy   # 修正某篇的归属并同步
+
+目录结构：
+    <repo>/<vault>/md/<name>.md
+    <repo>/<vault>/pdf/<name>.pdf
+    <repo>/vault_map.json      ← 文件名 → vault 的权威映射
+
+归属判定顺序：vault_map.json 已有记录 → 按 md 里的 arXiv/DOI 在 /root/wikis/<vault>/ 里命中最多者
+→ 默认 ai（并打印，方便 --set 修正）。
 
 设计要点：
-- 幂等：已存在且字节相同的文件跳过，不产生空提交；无变更则直接退出 0。
-- README 由实际文件生成，标题优先取 md 的 H1，回退到 PDF 首页首个 ≥8 字行。
-- 先 push，失败时保留本地提交并返回非 0（不静默吞错）。
+- 幂等：字节相同的文件跳过，不产生空提交；无变更直接退出 0。
+- README 由实际文件生成（按 vault 分组）。
+- 换归属时先删旧位置的文件，避免同一篇在两个目录下各留一份。
 """
 import argparse
 import glob
+import json
 import os
 import re
 import shutil
@@ -22,6 +31,11 @@ import sys
 SRC = "/root/hermes-ws/output/hemingway"
 DEFAULT_REPO = "/root/hermes-ws/wiki-published"
 REMOTE = "https://github.com/AIValley/wiki-published.git"
+WIKI_ROOT = "/root/wikis"
+VAULT_ORDER = ["ai", "philosophy", "ontology", "web3", "low-carbon",
+               "cross-border-investment", "global-market", "policy-regulation",
+               "macro-economy-policy", "aero-economy", "trusted-data-space",
+               "urban-renewal", "synthetic-biology", "wiki-common"]
 
 
 def run(cmd, cwd=None, check=False):
@@ -30,6 +44,27 @@ def run(cmd, cwd=None, check=False):
         print(r.stdout + r.stderr, file=sys.stderr)
         raise SystemExit(f"命令失败：{' '.join(cmd)}")
     return r
+
+
+def detect_vault(md_path):
+    """按 arXiv/DOI 在哪个 vault 的 concepts 里命中最多来判归属。"""
+    text = open(md_path, encoding="utf-8", errors="ignore").read()
+    ids = set(re.findall(r"(?:arXiv[:\s]*)?(\d{4}\.\d{4,5})", text))
+    ids |= set(re.findall(r"10\.\d{4,9}/[-._;()/:A-Za-z0-9]+", text))
+    if not ids:
+        return "ai", 0
+    best, score = "ai", 0
+    for v in VAULT_ORDER:
+        d = os.path.join(WIKI_ROOT, v, "concepts")
+        if not os.path.isdir(d):
+            continue
+        n = 0
+        for x in list(ids)[:8]:
+            out = run(["grep", "-rl", x, d]).stdout
+            n += len(out.strip().split("\n")) if out.strip() else 0
+        if n > score:
+            best, score = v, n
+    return best, score
 
 
 def title_of(pdf_path, md_path):
@@ -46,43 +81,52 @@ def title_of(pdf_path, md_path):
 
 
 def pages_of(pdf_path):
-    info = run(["pdfinfo", pdf_path]).stdout
-    m = re.search(r"Pages:\s+(\d+)", info)
+    m = re.search(r"Pages:\s+(\d+)", run(["pdfinfo", pdf_path]).stdout)
     return int(m.group(1)) if m else 0
 
 
-def copy_if_changed(src, dst):
-    if os.path.exists(dst) and os.path.getsize(src) == os.path.getsize(dst):
-        if open(src, "rb").read() == open(dst, "rb").read():
+def copy_if_changed(src, dst, dry=False):
+    if os.path.exists(dst):
+        if os.path.getsize(src) == os.path.getsize(dst) and \
+                open(src, "rb").read() == open(dst, "rb").read():
             return False
+    if dry:                      # --dry-run 必须零副作用：只报告，不落盘
+        return True
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     shutil.copy2(src, dst)
     return True
 
 
-def build_readme(repo):
-    pdfs = sorted(glob.glob(os.path.join(repo, "pdf", "*.pdf")))
-    mds = {os.path.basename(p): p for p in glob.glob(os.path.join(repo, "md", "*.md"))}
-    rows = []
-    for p in pdfs:
-        b = os.path.basename(p)
-        md = mds.get(b[:-4] + ".md", "")
-        ym = re.search(r"(20\d\d-\d\d)", b)
-        rows.append({
-            "file": b, "title": title_of(p, md), "pages": pages_of(p),
-            "ym": ym.group(1) if ym else "—", "kb": round(os.path.getsize(p) / 1024),
-        })
-    rows.sort(key=lambda r: (r["ym"], r["file"]))
+def build_readme(repo, mapping, dry=False):
+    groups = {}
+    for name, vault in mapping.items():
+        if not name.endswith(".md"):
+            continue
+        pdf = os.path.join(repo, vault, "pdf", name[:-3] + ".pdf")
+        md = os.path.join(repo, vault, "md", name)
+        if os.path.exists(pdf):
+            groups.setdefault(vault, []).append({
+                "name": name[:-3] + ".pdf",
+                "title": title_of(pdf, md),
+                "pages": pages_of(pdf),
+                "kb": round(os.path.getsize(pdf) / 1024),
+            })
+    total_pages = sum(p["pages"] for g in groups.values() for p in g)
+    total_mb = sum(p["kb"] for g in groups.values() for p in g) / 1024
     out = ["# wiki-published\n",
-           "Hermes 成稿归档：Markdown 原件在 [`md/`](md/)，排版后的 PDF 在 [`pdf/`](pdf/)。"
+           "Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，`<vault>/pdf/` 是排版稿。"
            "生成源在本地 `/root/hermes-ws/output/hemingway/`。\n",
-           f"**{len(rows)} 篇 · {sum(r['pages'] for r in rows)} 页 · "
-           f"{sum(r['kb'] for r in rows) / 1024:.1f} MB**　·　另有 {len(mds)} 份 Markdown\n",
-           "文件名里的日期为写作月份，`—` 表示早期稿件未标日期。\n",
-           "| 文件 | 标题 | 页 | 大小 |", "|---|---|---|---|"]
-    for r in rows:
-        out.append(f"| [`{r['file']}`](pdf/{r['file']}) | {r['title']} | {r['pages']} | {r['kb']} KB |")
-    out += ["", "## 口径", "",
+           f"**{len(groups)} 个 vault · {sum(len(g) for g in groups.values())} 篇 · "
+           f"{total_pages} 页 · {total_mb:.1f} MB**　·　另有 "
+           f"{sum(1 for n in mapping if n.endswith('.md'))} 份 Markdown\n",
+           "归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。\n"]
+    for vault in [v for v in VAULT_ORDER if v in groups] + [v for v in groups if v not in VAULT_ORDER]:
+        items = sorted(groups[vault], key=lambda r: r["name"])
+        out += [f"## {vault}（{len(items)} 篇）\n", "| 文件 | 标题 | 页 | 大小 |", "|---|---|---|---|"]
+        for r in items:
+            out.append(f"| [`{r['name']}`]({vault}/pdf/{r['name']}) | {r['title']} | {r['pages']} | {r['kb']} KB |")
+        out.append("")
+    out += ["## 口径", "",
             "- 引用一律回一手源核对后才写入；分母、样本量、是否为潜力值等口径随正文附在每篇末尾。",
             "- 未发布 ≠ 终稿：数字与表述以文末「参考来源」标注的版本为准。",
             "- PDF 由 `mdpub` 从 Markdown 生成（A4，18mm 边距）。", ""]
@@ -90,6 +134,8 @@ def build_readme(repo):
     text = "\n".join(out)
     if os.path.exists(path) and open(path, encoding="utf-8").read() == text:
         return False
+    if dry:
+        return True
     open(path, "w", encoding="utf-8").write(text)
     return True
 
@@ -98,6 +144,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=DEFAULT_REPO)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--set", action="append", default=[], metavar="NAME=VAULT")
     a = ap.parse_args()
     repo = a.repo
 
@@ -107,30 +154,59 @@ def main():
     run(["git", "config", "user.name", "AIValley"], cwd=repo)
     run(["git", "config", "user.email", "ai.valley@users.noreply.github.com"], cwd=repo)
 
-    changed = []
-    for p in glob.glob(os.path.join(SRC, "*.md")):
-        if copy_if_changed(p, os.path.join(repo, "md", os.path.basename(p))):
-            changed.append("md/" + os.path.basename(p))
-    for p in glob.glob(os.path.join(SRC, "published", "*.pdf")):
-        if copy_if_changed(p, os.path.join(repo, "pdf", os.path.basename(p))):
-            changed.append("pdf/" + os.path.basename(p))
-    if build_readme(repo):
+    map_path = os.path.join(repo, "vault_map.json")
+    mapping = json.load(open(map_path, encoding="utf-8")) if os.path.exists(map_path) else {}
+    for item in a.set:
+        k, _, v = item.partition("=")
+        mapping[os.path.basename(k)] = v.strip()
+
+    changed, moved = [], []
+    for md in sorted(glob.glob(os.path.join(SRC, "*.md"))):
+        name = os.path.basename(md)
+        if name not in mapping:
+            vault, score = detect_vault(md)
+            mapping[name] = vault
+            print(f"  判定 {name} → {vault}（源命中 {score}）")
+        vault = mapping[name]
+        for other in VAULT_ORDER:
+            if other == vault:
+                continue
+            stale_md = os.path.join(repo, other, "md", name)
+            if os.path.exists(stale_md):
+                os.remove(stale_md)
+                moved.append(f"{other}/md/{name} → {vault}/md/")
+            stale_pdf = os.path.join(repo, other, "pdf", name[:-3] + ".pdf")
+            if os.path.exists(stale_pdf):
+                os.remove(stale_pdf)
+                moved.append(f"{other}/pdf/{name[:-3]}.pdf → {vault}/pdf/")
+        if copy_if_changed(md, os.path.join(repo, vault, "md", name), a.dry_run):
+            changed.append(f"{vault}/md/{name}")
+        pdf_src = os.path.join(SRC, "published", name[:-3] + ".pdf")
+        if os.path.exists(pdf_src) and \
+                copy_if_changed(pdf_src, os.path.join(repo, vault, "pdf", name[:-3] + ".pdf"), a.dry_run):
+            changed.append(f"{vault}/pdf/{name[:-3]}.pdf")
+
+    if not a.dry_run:
+        json.dump(mapping, open(map_path, "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1, sort_keys=True)
+    if build_readme(repo, mapping, a.dry_run):
         changed.append("README.md")
 
-    print(f"变更 {len(changed)} 项")
-    for c in changed[:40]:
+    print(f"变更 {len(changed)} 项" + (f"，迁移 {len(moved)} 项" if moved else ""))
+    for c in (changed + moved)[:40]:
         print("  +", c)
-    if not changed:
+    if not changed and not moved:
         print("无变更，跳过提交")
         return 0
     if a.dry_run:
         print("--dry-run：未提交")
         return 0
 
-    n_pdf = len(glob.glob(os.path.join(repo, "pdf", "*.pdf")))
-    n_md = len(glob.glob(os.path.join(repo, "md", "*.md")))
+    n_pdf = len(glob.glob(os.path.join(repo, "*", "pdf", "*.pdf")))
+    n_md = len(glob.glob(os.path.join(repo, "*", "md", "*.md")))
     run(["git", "add", "-A"], cwd=repo, check=True)
-    msg = f"sync: 成稿 {n_pdf} PDF / {n_md} MD\n\n" + "\n".join(f"- {c}" for c in changed[:30])
+    msg = f"sync: 成稿 {n_pdf} PDF / {n_md} MD（按 vault 分目录）\n\n" + \
+          "\n".join(f"- {c}" for c in (changed + moved)[:30])
     r = run(["git", "commit", "-q", "-m", msg], cwd=repo)
     if r.returncode != 0:
         print(r.stderr, file=sys.stderr)
