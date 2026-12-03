@@ -67,6 +67,14 @@ def detect_vault(md_path):
     return best, score
 
 
+def pdf_head_title(pdf_path):
+    txt = run(["pdftotext", "-f", "1", "-l", "2", pdf_path, "-"]).stdout
+    for line in (re.sub(r"\s+", " ", x.strip()) for x in txt.split("\n") if x.strip()):
+        if line not in ("目录", "Contents") and len(line) >= 8:
+            return line
+    return ""
+
+
 def title_of(pdf_path, md_path):
     if os.path.exists(md_path):
         t = open(md_path, encoding="utf-8", errors="ignore").read()
@@ -99,18 +107,28 @@ def copy_if_changed(src, dst, dry=False):
 
 def build_readme(repo, mapping, dry=False):
     groups = {}
-    for name, vault in mapping.items():
-        if not name.endswith(".md"):
-            continue
-        pdf = os.path.join(repo, vault, "pdf", name[:-3] + ".pdf")
-        md = os.path.join(repo, vault, "md", name)
-        if os.path.exists(pdf):
-            groups.setdefault(vault, []).append({
-                "name": name[:-3] + ".pdf",
-                "title": title_of(pdf, md),
-                "pages": pages_of(pdf),
-                "kb": round(os.path.getsize(pdf) / 1024),
-            })
+    for pdf in sorted(glob.glob(os.path.join(repo, "*", "pdf", "*.pdf"))):
+        vault = os.path.basename(os.path.dirname(os.path.dirname(pdf)))
+        base = os.path.basename(pdf)
+        stem = os.path.splitext(base)[0]
+        mds = glob.glob(os.path.join(repo, vault, "md", "*.md"))
+        md_path = os.path.join(repo, vault, "md", stem + ".md")
+        if not os.path.exists(md_path):
+            pt = pdf_head_title(pdf)
+            hit = ""
+            for m in mds:
+                h = (re.search(r"^# (.+)$", open(m, encoding="utf-8", errors="ignore").read(), re.M) or [None, ""])[1]
+                h = (h or "").strip()
+                if h and (h == pt or h in pt or pt in h):
+                    hit = m
+                    break
+            md_path = hit
+        groups.setdefault(vault, []).append({
+            "name": base,
+            "title": title_of(pdf, md_path) if md_path else pdf_head_title(pdf) or stem,
+            "pages": pages_of(pdf),
+            "kb": round(os.path.getsize(pdf) / 1024),
+        })
     total_pages = sum(p["pages"] for g in groups.values() for p in g)
     total_mb = sum(p["kb"] for g in groups.values() for p in g) / 1024
     out = ["# wiki-published\n",
@@ -161,30 +179,68 @@ def main():
         mapping[os.path.basename(k)] = v.strip()
 
     changed, moved = [], []
+    md_h1 = {}
+    for md in sorted(glob.glob(os.path.join(SRC, "*.md"))):
+        t = open(md, encoding="utf-8", errors="ignore").read()
+        m = re.search(r"^# (.+)$", t, re.M)
+        md_h1[os.path.basename(md)] = m.group(1).strip() if m else ""
+
+    def pair_md(pdf_name):
+        """PDF 与 md 的文件名不总是一致（早期稿带月份后缀），按 H1 与前缀回配。"""
+        stem = os.path.splitext(pdf_name)[0]
+        if stem + ".md" in md_h1:
+            return stem + ".md"
+        pt = pdf_head_title(os.path.join(SRC, "published", pdf_name))
+        exact = [n for n, h in md_h1.items() if h and h == pt]
+        if exact:
+            return exact[0]
+        loose = [n for n, h in md_h1.items() if h and (h in pt or pt in h)]
+        if loose:
+            return loose[0]
+        pref = [n for n in md_h1 if n.startswith(stem) or stem.startswith(n[:-3])]
+        return pref[0] if pref else ""
+
+    # 1) md 先归位
     for md in sorted(glob.glob(os.path.join(SRC, "*.md"))):
         name = os.path.basename(md)
         if name not in mapping:
             vault, score = detect_vault(md)
             mapping[name] = vault
             print(f"  判定 {name} → {vault}（源命中 {score}）")
-        vault = mapping[name]
-        for other in VAULT_ORDER:
-            if other == vault:
-                continue
-            stale_md = os.path.join(repo, other, "md", name)
-            if os.path.exists(stale_md):
-                os.remove(stale_md)
-                moved.append(f"{other}/md/{name} → {vault}/md/")
-            stale_pdf = os.path.join(repo, other, "pdf", name[:-3] + ".pdf")
-            if os.path.exists(stale_pdf):
-                os.remove(stale_pdf)
-                moved.append(f"{other}/pdf/{name[:-3]}.pdf → {vault}/pdf/")
-        if copy_if_changed(md, os.path.join(repo, vault, "md", name), a.dry_run):
-            changed.append(f"{vault}/md/{name}")
-        pdf_src = os.path.join(SRC, "published", name[:-3] + ".pdf")
-        if os.path.exists(pdf_src) and \
-                copy_if_changed(pdf_src, os.path.join(repo, vault, "pdf", name[:-3] + ".pdf"), a.dry_run):
-            changed.append(f"{vault}/pdf/{name[:-3]}.pdf")
+        if copy_if_changed(md, os.path.join(repo, mapping[name], "md", name), a.dry_run):
+            changed.append(f"{mapping[name]}/md/{name}")
+
+    # 2) pdf 按配对结果放进同一个 vault
+    for pdf in sorted(glob.glob(os.path.join(SRC, "published", "*.pdf"))):
+        pname = os.path.basename(pdf)
+        md_name = pair_md(pname)
+        if md_name and md_name in mapping:
+            vault = mapping[md_name]
+        elif md_name:
+            vault, _ = detect_vault(os.path.join(SRC, md_name))
+            mapping[md_name] = vault
+        else:
+            vault = "ai"
+        if copy_if_changed(pdf, os.path.join(repo, vault, "pdf", pname), a.dry_run):
+            changed.append(f"{vault}/pdf/{pname}")
+
+    # 3) 清掉不在目标位置的文件（换归属 / 改名 / 旧结构残留）
+    for sub in ("md", "pdf"):
+        for f in glob.glob(os.path.join(repo, "*", sub, "*")):
+            vault = os.path.basename(os.path.dirname(os.path.dirname(f)))
+            base = os.path.basename(f)
+            want = mapping.get(base) if sub == "md" else \
+                next((mapping[m] for m in mapping
+                      if os.path.splitext(m)[0] and pair_md(base) == m), None)
+            if want != vault:
+                if not a.dry_run:
+                    os.remove(f)
+                moved.append(f"{vault}/{sub}/{base} → {want or '删除'}")
+    for stale in ("md", "pdf"):
+        old = os.path.join(repo, stale)
+        if os.path.isdir(old) and not a.dry_run and not os.listdir(old):
+            os.rmdir(old)
+
 
     if not a.dry_run:
         json.dump(mapping, open(map_path, "w", encoding="utf-8"),
