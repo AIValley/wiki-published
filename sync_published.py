@@ -105,7 +105,7 @@ def copy_if_changed(src, dst, dry=False):
     return True
 
 
-def build_readme(repo, mapping, dry=False):
+def build_readme(repo, mapping, dry=False, excluded=frozenset()):
     groups = {}
     for pdf in sorted(glob.glob(os.path.join(repo, "*", "pdf", "*.pdf"))):
         vault = os.path.basename(os.path.dirname(os.path.dirname(pdf)))
@@ -144,6 +144,9 @@ def build_readme(repo, mapping, dry=False):
         for r in items:
             out.append(f"| [`{r['name']}`]({vault}/pdf/{r['name']}) | {r['title']} | {r['pages']} | {r['kb']} KB |")
         out.append("")
+    if excluded:
+        out += [f"> `{'`、`'.join(sorted(excluded))}` 不在本库存副本：已有独立公开仓库，"
+                "成稿随该 vault 一起维护。\n"]
     out += ["## 口径", "",
             "- 引用一律回一手源核对后才写入；分母、样本量、是否为潜力值等口径随正文附在每篇末尾。",
             "- 未发布 ≠ 终稿：数字与表述以文末「参考来源」标注的版本为准。",
@@ -174,6 +177,7 @@ def main():
 
     map_path = os.path.join(repo, "vault_map.json")
     mapping = json.load(open(map_path, encoding="utf-8")) if os.path.exists(map_path) else {}
+    excluded = set(mapping.pop("_excluded", []))   # 已另有公开仓库的 vault，本库不再留副本
     for item in a.set:
         k, _, v = item.partition("=")
         mapping[os.path.basename(k)] = v.strip()
@@ -207,6 +211,8 @@ def main():
             vault, score = detect_vault(md)
             mapping[name] = vault
             print(f"  判定 {name} → {vault}（源命中 {score}）")
+        if mapping[name] in excluded:
+            continue
         if copy_if_changed(md, os.path.join(repo, mapping[name], "md", name), a.dry_run):
             changed.append(f"{mapping[name]}/md/{name}")
 
@@ -221,6 +227,8 @@ def main():
             mapping[md_name] = vault
         else:
             vault = "ai"
+        if vault in excluded:
+            continue
         if copy_if_changed(pdf, os.path.join(repo, vault, "pdf", pname), a.dry_run):
             changed.append(f"{vault}/pdf/{pname}")
 
@@ -243,9 +251,12 @@ def main():
 
 
     if not a.dry_run:
-        json.dump(mapping, open(map_path, "w", encoding="utf-8"),
+        out_map = dict(mapping)
+        if excluded:
+            out_map["_excluded"] = sorted(excluded)
+        json.dump(out_map, open(map_path, "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1, sort_keys=True)
-    if build_readme(repo, mapping, a.dry_run):
+    if build_readme(repo, mapping, a.dry_run, excluded):
         changed.append("README.md")
 
     print(f"变更 {len(changed)} 项" + (f"，迁移 {len(moved)} 项" if moved else ""))

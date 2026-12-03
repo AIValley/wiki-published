@@ -2,11 +2,11 @@
 
 Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，`<vault>/pdf/` 是排版稿。生成源在本地 `/root/hermes-ws/output/hemingway/`。
 
-**3 个 vault · 31 篇 · 155 页 · 28.0 MB**　·　另有 32 份 Markdown
+**2 个 vault · 31 篇 · 155 页 · 28.0 MB**　·　另有 32 份 Markdown
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
-## ai（27 篇）
+## ai（29 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
@@ -27,6 +27,8 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`metr-stopwatch.pdf`](ai/pdf/metr-stopwatch.pdf) | 秒表说慢 19%，开发者说快 20% | 4 | 743 KB |
 | [`multi-agent-failure-org-not-iq.pdf`](ai/pdf/multi-agent-failure-org-not-iq.pdf) | 先说反方：这批样本撑不起「多智能体都失败」 | 6 | 1065 KB |
 | [`nine-questions-audit-2026-11.pdf`](ai/pdf/nine-questions-audit-2026-11.pdf) | 审一篇「AI 自我改进」论文，九个问题够了 | 5 | 1068 KB |
+| [`ontology-acceptance-card.pdf`](ai/pdf/ontology-acceptance-card.pdf) | 本体验收题卡 | 6 | 1104 KB |
+| [`ontology-drawing-stage-2026-11.pdf`](ai/pdf/ontology-drawing-stage-2026-11.pdf) | 你的本体项目，为什么停在画图阶段 | 7 | 779 KB |
 | [`protocol-formats-not-semantics-2026-11.pdf`](ai/pdf/protocol-formats-not-semantics-2026-11.pdf) | 协议只契约了格式，没有契约语义 | 5 | 969 KB |
 | [`rsi-landscape-survey.pdf`](ai/pdf/rsi-landscape-survey.pdf) | 01 坐标系：从哥德尔机到现在 | 7 | 1058 KB |
 | [`rsi-validation-bandwidth.pdf`](ai/pdf/rsi-validation-bandwidth.pdf) | 一、先把这个词说准 | 7 | 1048 KB |
@@ -44,13 +46,6 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 |---|---|---|---|
 | [`mckinsey-89pct-misread-2026-10.pdf`](philosophy/pdf/mckinsey-89pct-misread-2026-10.pdf) | 89% 不是你以为的那个 89% | 3 | 609 KB |
 | [`stupidity-as-signal-2026-12.pdf`](philosophy/pdf/stupidity-as-signal-2026-12.pdf) | 真正的研究，从承认「我不知道」开始 | 4 | 925 KB |
-
-## ontology（2 篇）
-
-| 文件 | 标题 | 页 | 大小 |
-|---|---|---|---|
-| [`ontology-acceptance-card.pdf`](ontology/pdf/ontology-acceptance-card.pdf) | 本体验收题卡 | 6 | 1104 KB |
-| [`ontology-drawing-stage-2026-11.pdf`](ontology/pdf/ontology-drawing-stage-2026-11.pdf) | 你的本体项目，为什么停在画图阶段 | 7 | 779 KB |
 
 ## 口径
 
