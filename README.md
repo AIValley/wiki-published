@@ -2,11 +2,11 @@
 
 Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，`<vault>/pdf/` 是排版稿。生成源在本地 `/root/hermes-ws/output/hemingway/`。
 
-**3 个 vault · 31 篇 · 155 页 · 28.0 MB**　·　另有 32 份 Markdown
+**3 个 vault · 33 篇 · 164 页 · 29.8 MB**　·　另有 34 份 Markdown
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
-## ai（27 篇）
+## ai（29 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
@@ -35,8 +35,10 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`skill-poisoning-460pct.pdf`](ai/pdf/skill-poisoning-460pct.pdf) | 一、攻击写进了「最佳实践」里 | 7 | 1183 KB |
 | [`skill-routing-bottleneck.pdf`](ai/pdf/skill-routing-bottleneck.pdf) | 一、六个基准，只有一个在问"有没有用" | 5 | 934 KB |
 | [`three-percentages-coincidence-2026-11.pdf`](ai/pdf/three-percentages-coincidence-2026-11.pdf) | 11.94%、13.4%、12.4%——三个几乎一样的数字，纯属巧合 | 4 | 867 KB |
+| [`two-sixty-percent-2026-12.pdf`](ai/pdf/two-sixty-percent-2026-12.pdf) | 两个 60%：买了很多席位，工作没变 | 5 | 877 KB |
 | [`un-scientific-panel.pdf`](ai/pdf/un-scientific-panel.pdf) | 2,600 人抢 40 个席位，评估一年只出一次 | 3 | 538 KB |
 | [`vram-90-compute-12-2026-12.pdf`](ai/pdf/vram-90-compute-12-2026-12.pdf) | 显存 90%，算力 12% | 5 | 988 KB |
+| [`who-owns-the-context-2026-12.pdf`](ai/pdf/who-owns-the-context-2026-12.pdf) | 上下文该归谁管 | 4 | 940 KB |
 
 ## philosophy（2 篇）
 
