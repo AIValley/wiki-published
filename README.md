@@ -6,7 +6,7 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
-## ai（31 篇）
+## ai（30 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
@@ -15,7 +15,6 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`agent-bottleneck-foresight-2026-10.pdf`](ai/pdf/agent-bottleneck-foresight-2026-10.pdf) | 研究型 Agent 的瓶颈在「前瞻判断」，不在检索 | 5 | 790 KB |
 | [`alignment-is-a-clue-detector.pdf`](ai/pdf/alignment-is-a-clue-detector.pdf) | 一、0% 和 2.3% 之间，差的是什么 | 6 | 1087 KB |
 | [`build-not-buy-32pct.pdf`](ai/pdf/build-not-buy-32pct.pdf) | 先说反方：它测的是采购犹豫，不是替代率 | 4 | 817 KB |
-| [`cajal-six-diseases-ai-era-2026-12.pdf`](ai/pdf/cajal-six-diseases-ai-era-2026-12.pdf) | 1897 年的六种「意志病」，AI 时代一种没少 | 5 | 1043 KB |
 | [`claude-code-orange-book-review.pdf`](ai/pdf/claude-code-orange-book-review.pdf) | 不会写代码的人，靠AI做出了App Store第一：花叔的 Claude Code 橙皮书到底讲了什么 | 4 | 947 KB |
 | [`cognitive-debt-order-matters-2026-11.pdf`](ai/pdf/cognitive-debt-order-matters-2026-11.pdf) | AI 帮你写完之后，大脑那部分没有被点亮 | 4 | 938 KB |
 | [`cognitive-debt.pdf`](ai/pdf/cognitive-debt.pdf) | 省下来的时间进了当期，欠下的能力四个月后才到账 | 4 | 823 KB |
@@ -42,10 +41,11 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`vram-90-compute-12-2026-12.pdf`](ai/pdf/vram-90-compute-12-2026-12.pdf) | 显存 90%，算力 12% | 5 | 988 KB |
 | [`who-owns-the-context-2026-12.pdf`](ai/pdf/who-owns-the-context-2026-12.pdf) | 上下文该归谁管 | 4 | 940 KB |
 
-## philosophy（2 篇）
+## philosophy（3 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
+| [`cajal-six-diseases-ai-era-2026-12.pdf`](philosophy/pdf/cajal-six-diseases-ai-era-2026-12.pdf) | 1897 年的六种「意志病」，AI 时代一种没少 | 5 | 1043 KB |
 | [`mckinsey-89pct-misread-2026-10.pdf`](philosophy/pdf/mckinsey-89pct-misread-2026-10.pdf) | 89% 不是你以为的那个 89% | 3 | 609 KB |
 | [`stupidity-as-signal-2026-12.pdf`](philosophy/pdf/stupidity-as-signal-2026-12.pdf) | 真正的研究，从承认「我不知道」开始 | 4 | 925 KB |
 
