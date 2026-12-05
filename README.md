@@ -2,11 +2,11 @@
 
 Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，`<vault>/pdf/` 是排版稿。生成源在本地 `/root/hermes-ws/output/hemingway/`。
 
-**3 个 vault · 33 篇 · 164 页 · 29.8 MB**　·　另有 34 份 Markdown
+**3 个 vault · 35 篇 · 173 页 · 31.8 MB**　·　另有 36 份 Markdown
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
-## ai（29 篇）
+## ai（31 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
@@ -15,10 +15,12 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`agent-bottleneck-foresight-2026-10.pdf`](ai/pdf/agent-bottleneck-foresight-2026-10.pdf) | 研究型 Agent 的瓶颈在「前瞻判断」，不在检索 | 5 | 790 KB |
 | [`alignment-is-a-clue-detector.pdf`](ai/pdf/alignment-is-a-clue-detector.pdf) | 一、0% 和 2.3% 之间，差的是什么 | 6 | 1087 KB |
 | [`build-not-buy-32pct.pdf`](ai/pdf/build-not-buy-32pct.pdf) | 先说反方：它测的是采购犹豫，不是替代率 | 4 | 817 KB |
+| [`cajal-six-diseases-ai-era-2026-12.pdf`](ai/pdf/cajal-six-diseases-ai-era-2026-12.pdf) | 1897 年的六种「意志病」，AI 时代一种没少 | 5 | 1043 KB |
 | [`claude-code-orange-book-review.pdf`](ai/pdf/claude-code-orange-book-review.pdf) | 不会写代码的人，靠AI做出了App Store第一：花叔的 Claude Code 橙皮书到底讲了什么 | 4 | 947 KB |
 | [`cognitive-debt-order-matters-2026-11.pdf`](ai/pdf/cognitive-debt-order-matters-2026-11.pdf) | AI 帮你写完之后，大脑那部分没有被点亮 | 4 | 938 KB |
 | [`cognitive-debt.pdf`](ai/pdf/cognitive-debt.pdf) | 省下来的时间进了当期，欠下的能力四个月后才到账 | 4 | 823 KB |
 | [`context-is-a-file-2026-11.pdf`](ai/pdf/context-is-a-file-2026-11.pdf) | 上下文不是内存，是文件 | 5 | 1008 KB |
+| [`five-roles-fourteen-deaths-2026-12.pdf`](ai/pdf/five-roles-fourteen-deaths-2026-12.pdf) | 五个角色，十四种死法 | 4 | 988 KB |
 | [`govern-repository-not-agent-2026-12.pdf`](ai/pdf/govern-repository-not-agent-2026-12.pdf) | 一个 PR 全绿，仓库变烂 | 4 | 903 KB |
 | [`harness-cross-review-wechat-2026-10.pdf`](ai/pdf/harness-cross-review-wechat-2026-10.pdf) | 同一批 harness 论文，一半在报 +19pp，另一半证明这 19pp 带不走 | 8 | 977 KB |
 | [`harness-evolution-two-defenses.pdf`](ai/pdf/harness-evolution-two-defenses.pdf) | 先说反方：八项全涨，可能只是挑过 | 6 | 952 KB |
