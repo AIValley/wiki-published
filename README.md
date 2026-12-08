@@ -2,11 +2,11 @@
 
 Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，`<vault>/pdf/` 是排版稿。生成源在本地 `/root/hermes-ws/output/hemingway/`。
 
-**3 个 vault · 35 篇 · 173 页 · 31.8 MB**　·　另有 36 份 Markdown
+**3 个 vault · 38 篇 · 188 页 · 34.6 MB**　·　另有 39 份 Markdown
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
-## ai（30 篇）
+## ai（33 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
@@ -30,12 +30,15 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`nine-questions-audit-2026-11.pdf`](ai/pdf/nine-questions-audit-2026-11.pdf) | 审一篇「AI 自我改进」论文，九个问题够了 | 5 | 1068 KB |
 | [`protocol-formats-not-semantics-2026-11.pdf`](ai/pdf/protocol-formats-not-semantics-2026-11.pdf) | 协议只契约了格式，没有契约语义 | 5 | 969 KB |
 | [`rsi-landscape-survey.pdf`](ai/pdf/rsi-landscape-survey.pdf) | 01 坐标系：从哥德尔机到现在 | 7 | 1058 KB |
+| [`rsi-seven-numbers-2026-12.pdf`](ai/pdf/rsi-seven-numbers-2026-12.pdf) | 七个漂亮数字，卷子都是它自己出的 | 5 | 1042 KB |
 | [`rsi-validation-bandwidth.pdf`](ai/pdf/rsi-validation-bandwidth.pdf) | 一、先把这个词说准 | 7 | 1048 KB |
 | [`skill-is-a-liability-2026-11.pdf`](ai/pdf/skill-is-a-liability-2026-11.pdf) | Skill 不是资产，是负债 | 5 | 1002 KB |
 | [`skill-market-npm-audit-2026-10.pdf`](ai/pdf/skill-market-npm-audit-2026-10.pdf) | Skill 市场已经变成 npm，但没人做 npm audit | 3 | 676 KB |
 | [`skill-poisoning-460pct.pdf`](ai/pdf/skill-poisoning-460pct.pdf) | 一、攻击写进了「最佳实践」里 | 7 | 1183 KB |
 | [`skill-routing-bottleneck.pdf`](ai/pdf/skill-routing-bottleneck.pdf) | 一、六个基准，只有一个在问"有没有用" | 5 | 934 KB |
+| [`swanson-undiscovered-knowledge-2026-12.pdf`](ai/pdf/swanson-undiscovered-knowledge-2026-12.pdf) | 知识早就写完了，只是没人把两篇论文接起来 | 5 | 951 KB |
 | [`three-percentages-coincidence-2026-11.pdf`](ai/pdf/three-percentages-coincidence-2026-11.pdf) | 11.94%、13.4%、12.4%——三个几乎一样的数字，纯属巧合 | 4 | 867 KB |
+| [`three-twelves-different-denominators-2026-12.pdf`](ai/pdf/three-twelves-different-denominators-2026-12.pdf) | 三个 12%，其实是三张不同问题的答案 | 5 | 906 KB |
 | [`two-sixty-percent-2026-12.pdf`](ai/pdf/two-sixty-percent-2026-12.pdf) | 两个 60%：买了很多席位，工作没变 | 5 | 877 KB |
 | [`un-scientific-panel.pdf`](ai/pdf/un-scientific-panel.pdf) | 2,600 人抢 40 个席位，评估一年只出一次 | 3 | 538 KB |
 | [`vram-90-compute-12-2026-12.pdf`](ai/pdf/vram-90-compute-12-2026-12.pdf) | 显存 90%，算力 12% | 5 | 988 KB |
