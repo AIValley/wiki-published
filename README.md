@@ -2,11 +2,11 @@
 
 Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，`<vault>/pdf/` 是排版稿。生成源在本地 `/root/hermes-ws/output/hemingway/`。
 
-**3 个 vault · 38 篇 · 188 页 · 34.6 MB**　·　另有 39 份 Markdown
+**3 个 vault · 41 篇 · 203 页 · 37.6 MB**　·　另有 42 份 Markdown
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
-## ai（33 篇）
+## ai（36 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
@@ -19,6 +19,8 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`cognitive-debt-order-matters-2026-11.pdf`](ai/pdf/cognitive-debt-order-matters-2026-11.pdf) | AI 帮你写完之后，大脑那部分没有被点亮 | 4 | 938 KB |
 | [`cognitive-debt.pdf`](ai/pdf/cognitive-debt.pdf) | 省下来的时间进了当期，欠下的能力四个月后才到账 | 4 | 823 KB |
 | [`context-is-a-file-2026-11.pdf`](ai/pdf/context-is-a-file-2026-11.pdf) | 上下文不是内存，是文件 | 5 | 1008 KB |
+| [`dpp-registry-battery-border-2026-12.pdf`](ai/pdf/dpp-registry-battery-border-2026-12.pdf) | 没有注册号的电池，2 月起进不了关 | 4 | 961 KB |
+| [`failure-rates-not-capabilities-2026-12.pdf`](ai/pdf/failure-rates-not-capabilities-2026-12.pdf) | 41% 到 86.7%：多智能体的失败率，比它的能力更稳定 | 6 | 1115 KB |
 | [`five-roles-fourteen-deaths-2026-12.pdf`](ai/pdf/five-roles-fourteen-deaths-2026-12.pdf) | 五个角色，十四种死法 | 4 | 988 KB |
 | [`govern-repository-not-agent-2026-12.pdf`](ai/pdf/govern-repository-not-agent-2026-12.pdf) | 一个 PR 全绿，仓库变烂 | 4 | 903 KB |
 | [`harness-cross-review-wechat-2026-10.pdf`](ai/pdf/harness-cross-review-wechat-2026-10.pdf) | 同一批 harness 论文，一半在报 +19pp，另一半证明这 19pp 带不走 | 8 | 977 KB |
@@ -39,6 +41,7 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`swanson-undiscovered-knowledge-2026-12.pdf`](ai/pdf/swanson-undiscovered-knowledge-2026-12.pdf) | 知识早就写完了，只是没人把两篇论文接起来 | 5 | 951 KB |
 | [`three-percentages-coincidence-2026-11.pdf`](ai/pdf/three-percentages-coincidence-2026-11.pdf) | 11.94%、13.4%、12.4%——三个几乎一样的数字，纯属巧合 | 4 | 867 KB |
 | [`three-twelves-different-denominators-2026-12.pdf`](ai/pdf/three-twelves-different-denominators-2026-12.pdf) | 三个 12%，其实是三张不同问题的答案 | 5 | 906 KB |
+| [`tukey-ai-reports-epitaph-2026-12.pdf`](ai/pdf/tukey-ai-reports-epitaph-2026-12.pdf) | Tukey 在 1986 年就给「AI 报表」写好了墓志铭 | 5 | 978 KB |
 | [`two-sixty-percent-2026-12.pdf`](ai/pdf/two-sixty-percent-2026-12.pdf) | 两个 60%：买了很多席位，工作没变 | 5 | 877 KB |
 | [`un-scientific-panel.pdf`](ai/pdf/un-scientific-panel.pdf) | 2,600 人抢 40 个席位，评估一年只出一次 | 3 | 538 KB |
 | [`vram-90-compute-12-2026-12.pdf`](ai/pdf/vram-90-compute-12-2026-12.pdf) | 显存 90%，算力 12% | 5 | 988 KB |
