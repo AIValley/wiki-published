@@ -2,17 +2,18 @@
 
 Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，`<vault>/pdf/` 是排版稿。生成源在本地 `/root/hermes-ws/output/hemingway/`。
 
-**4 个 vault · 41 篇 · 203 页 · 37.6 MB**　·　另有 42 份 Markdown
+**4 个 vault · 44 篇 · 218 页 · 40.5 MB**　·　另有 45 份 Markdown
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
-## ai（34 篇）
+## ai（37 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
 | [`12-actions-vs-5-actions-2026-12.pdf`](ai/pdf/12-actions-vs-5-actions-2026-12.pdf) | 12 个动作，和 5 个动作 | 5 | 950 KB |
 | [`57-43-skills-split-2026-12.pdf`](ai/pdf/57-43-skills-split-2026-12.pdf) | 57% 的工时可被自动化，43% 谁也拿不走 | 5 | 991 KB |
 | [`agent-bottleneck-foresight-2026-10.pdf`](ai/pdf/agent-bottleneck-foresight-2026-10.pdf) | 研究型 Agent 的瓶颈在「前瞻判断」，不在检索 | 5 | 790 KB |
+| [`agent-rollback-points-not-history-2026-12.pdf`](ai/pdf/agent-rollback-points-not-history-2026-12.pdf) | Agent 的回滚只能改指向，改不了已经发生的事 | 6 | 1121 KB |
 | [`alignment-is-a-clue-detector.pdf`](ai/pdf/alignment-is-a-clue-detector.pdf) | 一、0% 和 2.3% 之间，差的是什么 | 6 | 1087 KB |
 | [`build-not-buy-32pct.pdf`](ai/pdf/build-not-buy-32pct.pdf) | 先说反方：它测的是采购犹豫，不是替代率 | 4 | 817 KB |
 | [`claude-code-orange-book-review.pdf`](ai/pdf/claude-code-orange-book-review.pdf) | 不会写代码的人，靠AI做出了App Store第一：花叔的 Claude Code 橙皮书到底讲了什么 | 4 | 947 KB |
@@ -30,9 +31,11 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`multi-agent-failure-org-not-iq.pdf`](ai/pdf/multi-agent-failure-org-not-iq.pdf) | 先说反方：这批样本撑不起「多智能体都失败」 | 6 | 1065 KB |
 | [`nine-questions-audit-2026-11.pdf`](ai/pdf/nine-questions-audit-2026-11.pdf) | 审一篇「AI 自我改进」论文，九个问题够了 | 5 | 1068 KB |
 | [`protocol-formats-not-semantics-2026-11.pdf`](ai/pdf/protocol-formats-not-semantics-2026-11.pdf) | 协议只契约了格式，没有契约语义 | 5 | 969 KB |
+| [`retrieval-incompleteness-epistemic-2026-12.pdf`](ai/pdf/retrieval-incompleteness-epistemic-2026-12.pdf) | 检索不完备是认识论问题，不是工程缺陷 | 5 | 989 KB |
 | [`rsi-landscape-survey.pdf`](ai/pdf/rsi-landscape-survey.pdf) | 01 坐标系：从哥德尔机到现在 | 7 | 1058 KB |
 | [`rsi-seven-numbers-2026-12.pdf`](ai/pdf/rsi-seven-numbers-2026-12.pdf) | 七个漂亮数字，卷子都是它自己出的 | 5 | 1042 KB |
 | [`rsi-validation-bandwidth.pdf`](ai/pdf/rsi-validation-bandwidth.pdf) | 一、先把这个词说准 | 7 | 1048 KB |
+| [`self-build-and-cognitive-lockin-2026-12.pdf`](ai/pdf/self-build-and-cognitive-lockin-2026-12.pdf) | 一边自建替代采购，一边开始担心「认知锁定」 | 4 | 921 KB |
 | [`skill-is-a-liability-2026-11.pdf`](ai/pdf/skill-is-a-liability-2026-11.pdf) | Skill 不是资产，是负债 | 5 | 1002 KB |
 | [`skill-market-npm-audit-2026-10.pdf`](ai/pdf/skill-market-npm-audit-2026-10.pdf) | Skill 市场已经变成 npm，但没人做 npm audit | 3 | 676 KB |
 | [`skill-poisoning-460pct.pdf`](ai/pdf/skill-poisoning-460pct.pdf) | 一、攻击写进了「最佳实践」里 | 7 | 1183 KB |
