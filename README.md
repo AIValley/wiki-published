@@ -2,17 +2,18 @@
 
 Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，`<vault>/pdf/` 是排版稿。生成源在本地 `/root/hermes-ws/output/hemingway/`。
 
-**4 个 vault · 44 篇 · 218 页 · 40.5 MB**　·　另有 45 份 Markdown
+**4 个 vault · 47 篇 · 233 页 · 43.4 MB**　·　另有 48 份 Markdown
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
-## ai（37 篇）
+## ai（40 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
 | [`12-actions-vs-5-actions-2026-12.pdf`](ai/pdf/12-actions-vs-5-actions-2026-12.pdf) | 12 个动作，和 5 个动作 | 5 | 950 KB |
 | [`57-43-skills-split-2026-12.pdf`](ai/pdf/57-43-skills-split-2026-12.pdf) | 57% 的工时可被自动化，43% 谁也拿不走 | 5 | 991 KB |
 | [`agent-bottleneck-foresight-2026-10.pdf`](ai/pdf/agent-bottleneck-foresight-2026-10.pdf) | 研究型 Agent 的瓶颈在「前瞻判断」，不在检索 | 5 | 790 KB |
+| [`agent-governance-layered-not-switch-2026-12.pdf`](ai/pdf/agent-governance-layered-not-switch-2026-12.pdf) | Gartner 说 40% 的 Agent 项目会被取消——但取消的原因不是模型 | 5 | 948 KB |
 | [`agent-rollback-points-not-history-2026-12.pdf`](ai/pdf/agent-rollback-points-not-history-2026-12.pdf) | Agent 的回滚只能改指向，改不了已经发生的事 | 6 | 1121 KB |
 | [`alignment-is-a-clue-detector.pdf`](ai/pdf/alignment-is-a-clue-detector.pdf) | 一、0% 和 2.3% 之间，差的是什么 | 6 | 1087 KB |
 | [`build-not-buy-32pct.pdf`](ai/pdf/build-not-buy-32pct.pdf) | 先说反方：它测的是采购犹豫，不是替代率 | 4 | 817 KB |
@@ -27,6 +28,8 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`harness-evolution-two-defenses.pdf`](ai/pdf/harness-evolution-two-defenses.pdf) | 先说反方：八项全涨，可能只是挑过 | 6 | 952 KB |
 | [`judge-accepts-vague-answers-2026-11.pdf`](ai/pdf/judge-accepts-vague-answers-2026-11.pdf) | 评分器接受了 62.81% 的故意错答案 | 4 | 852 KB |
 | [`judge-is-a-tripwire-2026-11.pdf`](ai/pdf/judge-is-a-tripwire-2026-11.pdf) | judge 能分类，不能定位 | 5 | 1090 KB |
+| [`leadership-89-variance-denominator-2026-12.pdf`](ai/pdf/leadership-89-variance-denominator-2026-12.pdf) | 一个被传了十年的 89%，口径换了三次 | 4 | 880 KB |
+| [`memory-retrieval-not-storage-2026-12.pdf`](ai/pdf/memory-retrieval-not-storage-2026-12.pdf) | 记忆的瓶颈在「取」，不在「存」 | 6 | 1109 KB |
 | [`metr-stopwatch.pdf`](ai/pdf/metr-stopwatch.pdf) | 秒表说慢 19%，开发者说快 20% | 4 | 743 KB |
 | [`multi-agent-failure-org-not-iq.pdf`](ai/pdf/multi-agent-failure-org-not-iq.pdf) | 先说反方：这批样本撑不起「多智能体都失败」 | 6 | 1065 KB |
 | [`nine-questions-audit-2026-11.pdf`](ai/pdf/nine-questions-audit-2026-11.pdf) | 审一篇「AI 自我改进」论文，九个问题够了 | 5 | 1068 KB |
