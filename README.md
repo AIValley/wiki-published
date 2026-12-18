@@ -6,7 +6,7 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
-## ai（40 篇）
+## ai（39 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
@@ -28,7 +28,6 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`harness-evolution-two-defenses.pdf`](ai/pdf/harness-evolution-two-defenses.pdf) | 先说反方：八项全涨，可能只是挑过 | 6 | 952 KB |
 | [`judge-accepts-vague-answers-2026-11.pdf`](ai/pdf/judge-accepts-vague-answers-2026-11.pdf) | 评分器接受了 62.81% 的故意错答案 | 4 | 852 KB |
 | [`judge-is-a-tripwire-2026-11.pdf`](ai/pdf/judge-is-a-tripwire-2026-11.pdf) | judge 能分类，不能定位 | 5 | 1090 KB |
-| [`leadership-89-variance-denominator-2026-12.pdf`](ai/pdf/leadership-89-variance-denominator-2026-12.pdf) | 一个被传了十年的 89%，口径换了三次 | 4 | 880 KB |
 | [`memory-retrieval-not-storage-2026-12.pdf`](ai/pdf/memory-retrieval-not-storage-2026-12.pdf) | 记忆的瓶颈在「取」，不在「存」 | 6 | 1109 KB |
 | [`metr-stopwatch.pdf`](ai/pdf/metr-stopwatch.pdf) | 秒表说慢 19%，开发者说快 20% | 4 | 743 KB |
 | [`multi-agent-failure-org-not-iq.pdf`](ai/pdf/multi-agent-failure-org-not-iq.pdf) | 先说反方：这批样本撑不起「多智能体都失败」 | 6 | 1065 KB |
@@ -51,11 +50,12 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`vram-90-compute-12-2026-12.pdf`](ai/pdf/vram-90-compute-12-2026-12.pdf) | 显存 90%，算力 12% | 5 | 988 KB |
 | [`who-owns-the-context-2026-12.pdf`](ai/pdf/who-owns-the-context-2026-12.pdf) | 上下文该归谁管 | 4 | 940 KB |
 
-## philosophy（4 篇）
+## philosophy（5 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
 | [`cajal-six-diseases-ai-era-2026-12.pdf`](philosophy/pdf/cajal-six-diseases-ai-era-2026-12.pdf) | 1897 年的六种「意志病」，AI 时代一种没少 | 5 | 1043 KB |
+| [`leadership-89-variance-denominator-2026-12.pdf`](philosophy/pdf/leadership-89-variance-denominator-2026-12.pdf) | 一个被传了十年的 89%，口径换了三次 | 4 | 880 KB |
 | [`mckinsey-89pct-misread-2026-10.pdf`](philosophy/pdf/mckinsey-89pct-misread-2026-10.pdf) | 89% 不是你以为的那个 89% | 3 | 609 KB |
 | [`stupidity-as-signal-2026-12.pdf`](philosophy/pdf/stupidity-as-signal-2026-12.pdf) | 真正的研究，从承认「我不知道」开始 | 4 | 925 KB |
 | [`tukey-ai-reports-epitaph-2026-12.pdf`](philosophy/pdf/tukey-ai-reports-epitaph-2026-12.pdf) | Tukey 在 1986 年就给「AI 报表」写好了墓志铭 | 5 | 978 KB |
