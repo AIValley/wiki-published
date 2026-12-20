@@ -2,11 +2,11 @@
 
 Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，`<vault>/pdf/` 是排版稿。生成源在本地 `/root/hermes-ws/output/hemingway/`。
 
-**4 个 vault · 47 篇 · 233 页 · 43.4 MB**　·　另有 48 份 Markdown
+**4 个 vault · 49 篇 · 243 页 · 45.3 MB**　·　另有 50 份 Markdown
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
-## ai（39 篇）
+## ai（41 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
@@ -21,6 +21,7 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`cognitive-debt-order-matters-2026-11.pdf`](ai/pdf/cognitive-debt-order-matters-2026-11.pdf) | AI 帮你写完之后，大脑那部分没有被点亮 | 4 | 938 KB |
 | [`cognitive-debt.pdf`](ai/pdf/cognitive-debt.pdf) | 省下来的时间进了当期，欠下的能力四个月后才到账 | 4 | 823 KB |
 | [`context-is-a-file-2026-11.pdf`](ai/pdf/context-is-a-file-2026-11.pdf) | 上下文不是内存，是文件 | 5 | 1008 KB |
+| [`deloitte-25-percent-production-2026-12.pdf`](ai/pdf/deloitte-25-percent-production-2026-12.pdf) | 25% 投产，54% 说下季度就投——取消发生在组织那一侧 | 5 | 929 KB |
 | [`failure-rates-not-capabilities-2026-12.pdf`](ai/pdf/failure-rates-not-capabilities-2026-12.pdf) | 41% 到 86.7%：多智能体的失败率，比它的能力更稳定 | 6 | 1115 KB |
 | [`five-roles-fourteen-deaths-2026-12.pdf`](ai/pdf/five-roles-fourteen-deaths-2026-12.pdf) | 五个角色，十四种死法 | 4 | 988 KB |
 | [`govern-repository-not-agent-2026-12.pdf`](ai/pdf/govern-repository-not-agent-2026-12.pdf) | 一个 PR 全绿，仓库变烂 | 4 | 903 KB |
@@ -42,6 +43,7 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`skill-market-npm-audit-2026-10.pdf`](ai/pdf/skill-market-npm-audit-2026-10.pdf) | Skill 市场已经变成 npm，但没人做 npm audit | 3 | 676 KB |
 | [`skill-poisoning-460pct.pdf`](ai/pdf/skill-poisoning-460pct.pdf) | 一、攻击写进了「最佳实践」里 | 7 | 1183 KB |
 | [`skill-routing-bottleneck.pdf`](ai/pdf/skill-routing-bottleneck.pdf) | 一、六个基准，只有一个在问"有没有用" | 5 | 934 KB |
+| [`skillcore-96-8-percent-never-loaded-2026-12.pdf`](ai/pdf/skillcore-96-8-percent-never-loaded-2026-12.pdf) | 96.8% 的轨迹一次都没调 skill——能力不是"写进说明书"，是"写成动作" | 5 | 994 KB |
 | [`swanson-undiscovered-knowledge-2026-12.pdf`](ai/pdf/swanson-undiscovered-knowledge-2026-12.pdf) | 知识早就写完了，只是没人把两篇论文接起来 | 5 | 951 KB |
 | [`three-percentages-coincidence-2026-11.pdf`](ai/pdf/three-percentages-coincidence-2026-11.pdf) | 11.94%、13.4%、12.4%——三个几乎一样的数字，纯属巧合 | 4 | 867 KB |
 | [`three-twelves-different-denominators-2026-12.pdf`](ai/pdf/three-twelves-different-denominators-2026-12.pdf) | 三个 12%，其实是三张不同问题的答案 | 5 | 906 KB |
