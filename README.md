@@ -2,11 +2,11 @@
 
 Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，`<vault>/pdf/` 是排版稿。生成源在本地 `/root/hermes-ws/output/hemingway/`。
 
-**4 个 vault · 49 篇 · 243 页 · 45.3 MB**　·　另有 50 份 Markdown
+**4 个 vault · 52 篇 · 258 页 · 48.1 MB**　·　另有 53 份 Markdown
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
-## ai（41 篇）
+## ai（44 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
@@ -16,6 +16,7 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`agent-governance-layered-not-switch-2026-12.pdf`](ai/pdf/agent-governance-layered-not-switch-2026-12.pdf) | Gartner 说 40% 的 Agent 项目会被取消——但取消的原因不是模型 | 5 | 948 KB |
 | [`agent-rollback-points-not-history-2026-12.pdf`](ai/pdf/agent-rollback-points-not-history-2026-12.pdf) | Agent 的回滚只能改指向，改不了已经发生的事 | 6 | 1121 KB |
 | [`alignment-is-a-clue-detector.pdf`](ai/pdf/alignment-is-a-clue-detector.pdf) | 一、0% 和 2.3% 之间，差的是什么 | 6 | 1087 KB |
+| [`api-77-percent-automation-2026-12.pdf`](ai/pdf/api-77-percent-automation-2026-12.pdf) | 企业 API 里 77% 是自动化，不是助手 | 5 | 933 KB |
 | [`build-not-buy-32pct.pdf`](ai/pdf/build-not-buy-32pct.pdf) | 先说反方：它测的是采购犹豫，不是替代率 | 4 | 817 KB |
 | [`claude-code-orange-book-review.pdf`](ai/pdf/claude-code-orange-book-review.pdf) | 不会写代码的人，靠AI做出了App Store第一：花叔的 Claude Code 橙皮书到底讲了什么 | 4 | 947 KB |
 | [`cognitive-debt-order-matters-2026-11.pdf`](ai/pdf/cognitive-debt-order-matters-2026-11.pdf) | AI 帮你写完之后，大脑那部分没有被点亮 | 4 | 938 KB |
@@ -29,6 +30,8 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`harness-evolution-two-defenses.pdf`](ai/pdf/harness-evolution-two-defenses.pdf) | 先说反方：八项全涨，可能只是挑过 | 6 | 952 KB |
 | [`judge-accepts-vague-answers-2026-11.pdf`](ai/pdf/judge-accepts-vague-answers-2026-11.pdf) | 评分器接受了 62.81% 的故意错答案 | 4 | 852 KB |
 | [`judge-is-a-tripwire-2026-11.pdf`](ai/pdf/judge-is-a-tripwire-2026-11.pdf) | judge 能分类，不能定位 | 5 | 1090 KB |
+| [`judge-reward-hacking-0-20-2026-12.pdf`](ai/pdf/judge-reward-hacking-0-20-2026-12.pdf) | 评审通过率 0.72 → 0.94，真实准确率始终停在 0.20 | 5 | 975 KB |
+| [`memory-benchmark-baseline-2026-12.pdf`](ai/pdf/memory-benchmark-baseline-2026-12.pdf) | SOTA 比别人的基线还低 6 分：记忆榜该怎么读 | 5 | 960 KB |
 | [`memory-retrieval-not-storage-2026-12.pdf`](ai/pdf/memory-retrieval-not-storage-2026-12.pdf) | 记忆的瓶颈在「取」，不在「存」 | 6 | 1109 KB |
 | [`metr-stopwatch.pdf`](ai/pdf/metr-stopwatch.pdf) | 秒表说慢 19%，开发者说快 20% | 4 | 743 KB |
 | [`multi-agent-failure-org-not-iq.pdf`](ai/pdf/multi-agent-failure-org-not-iq.pdf) | 先说反方：这批样本撑不起「多智能体都失败」 | 6 | 1065 KB |
