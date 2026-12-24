@@ -2,16 +2,17 @@
 
 Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，`<vault>/pdf/` 是排版稿。生成源在本地 `/root/hermes-ws/output/hemingway/`。
 
-**4 个 vault · 52 篇 · 258 页 · 48.1 MB**　·　另有 53 份 Markdown
+**4 个 vault · 55 篇 · 274 页 · 51.0 MB**　·　另有 56 份 Markdown
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
-## ai（44 篇）
+## ai（46 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
 | [`12-actions-vs-5-actions-2026-12.pdf`](ai/pdf/12-actions-vs-5-actions-2026-12.pdf) | 12 个动作，和 5 个动作 | 5 | 950 KB |
 | [`57-43-skills-split-2026-12.pdf`](ai/pdf/57-43-skills-split-2026-12.pdf) | 57% 的工时可被自动化，43% 谁也拿不走 | 5 | 991 KB |
+| [`adoption-17-40-57-not-one-scale-2026-12.pdf`](ai/pdf/adoption-17-40-57-not-one-scale-2026-12.pdf) | 17%、40%、57% 是三种口径，不是一条上升曲线 | 5 | 980 KB |
 | [`agent-bottleneck-foresight-2026-10.pdf`](ai/pdf/agent-bottleneck-foresight-2026-10.pdf) | 研究型 Agent 的瓶颈在「前瞻判断」，不在检索 | 5 | 790 KB |
 | [`agent-governance-layered-not-switch-2026-12.pdf`](ai/pdf/agent-governance-layered-not-switch-2026-12.pdf) | Gartner 说 40% 的 Agent 项目会被取消——但取消的原因不是模型 | 5 | 948 KB |
 | [`agent-rollback-points-not-history-2026-12.pdf`](ai/pdf/agent-rollback-points-not-history-2026-12.pdf) | Agent 的回滚只能改指向，改不了已经发生的事 | 6 | 1121 KB |
@@ -26,6 +27,7 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`failure-rates-not-capabilities-2026-12.pdf`](ai/pdf/failure-rates-not-capabilities-2026-12.pdf) | 41% 到 86.7%：多智能体的失败率，比它的能力更稳定 | 6 | 1115 KB |
 | [`five-roles-fourteen-deaths-2026-12.pdf`](ai/pdf/five-roles-fourteen-deaths-2026-12.pdf) | 五个角色，十四种死法 | 4 | 988 KB |
 | [`govern-repository-not-agent-2026-12.pdf`](ai/pdf/govern-repository-not-agent-2026-12.pdf) | 一个 PR 全绿，仓库变烂 | 4 | 903 KB |
+| [`gpu-idle-60-percent-2026-12.pdf`](ai/pdf/gpu-idle-60-percent-2026-12.pdf) | 十万张卡，六成算力在睡觉 | 6 | 1065 KB |
 | [`harness-cross-review-wechat-2026-10.pdf`](ai/pdf/harness-cross-review-wechat-2026-10.pdf) | 同一批 harness 论文，一半在报 +19pp，另一半证明这 19pp 带不走 | 8 | 977 KB |
 | [`harness-evolution-two-defenses.pdf`](ai/pdf/harness-evolution-two-defenses.pdf) | 先说反方：八项全涨，可能只是挑过 | 6 | 952 KB |
 | [`judge-accepts-vague-answers-2026-11.pdf`](ai/pdf/judge-accepts-vague-answers-2026-11.pdf) | 评分器接受了 62.81% 的故意错答案 | 4 | 852 KB |
@@ -55,11 +57,12 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`vram-90-compute-12-2026-12.pdf`](ai/pdf/vram-90-compute-12-2026-12.pdf) | 显存 90%，算力 12% | 5 | 988 KB |
 | [`who-owns-the-context-2026-12.pdf`](ai/pdf/who-owns-the-context-2026-12.pdf) | 上下文该归谁管 | 4 | 940 KB |
 
-## philosophy（5 篇）
+## philosophy（6 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
 | [`cajal-six-diseases-ai-era-2026-12.pdf`](philosophy/pdf/cajal-six-diseases-ai-era-2026-12.pdf) | 1897 年的六种「意志病」，AI 时代一种没少 | 5 | 1043 KB |
+| [`encoding-index-recall-2026-12.pdf`](philosophy/pdf/encoding-index-recall-2026-12.pdf) | 记不住，是因为索引没建在你脑子里 | 5 | 984 KB |
 | [`leadership-89-variance-denominator-2026-12.pdf`](philosophy/pdf/leadership-89-variance-denominator-2026-12.pdf) | 一个被传了十年的 89%，口径换了三次 | 4 | 880 KB |
 | [`mckinsey-89pct-misread-2026-10.pdf`](philosophy/pdf/mckinsey-89pct-misread-2026-10.pdf) | 89% 不是你以为的那个 89% | 3 | 609 KB |
 | [`stupidity-as-signal-2026-12.pdf`](philosophy/pdf/stupidity-as-signal-2026-12.pdf) | 真正的研究，从承认「我不知道」开始 | 4 | 925 KB |
