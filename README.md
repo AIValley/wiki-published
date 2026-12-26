@@ -6,7 +6,7 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
-## ai（49 篇）
+## ai（47 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
@@ -19,12 +19,10 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`alignment-is-a-clue-detector.pdf`](ai/pdf/alignment-is-a-clue-detector.pdf) | 一、0% 和 2.3% 之间，差的是什么 | 6 | 1087 KB |
 | [`api-77-percent-automation-2026-12.pdf`](ai/pdf/api-77-percent-automation-2026-12.pdf) | 企业 API 里 77% 是自动化，不是助手 | 5 | 933 KB |
 | [`build-not-buy-32pct.pdf`](ai/pdf/build-not-buy-32pct.pdf) | 先说反方：它测的是采购犹豫，不是替代率 | 4 | 817 KB |
-| [`cbam-verification-pressure-2026-12.pdf`](ai/pdf/cbam-verification-pressure-2026-12.pdf) | CBAM 的碳价还很小，核查的压力已经到家门口 | 5 | 967 KB |
 | [`claude-code-orange-book-review.pdf`](ai/pdf/claude-code-orange-book-review.pdf) | 不会写代码的人，靠AI做出了App Store第一：花叔的 Claude Code 橙皮书到底讲了什么 | 4 | 947 KB |
 | [`cognitive-debt-order-matters-2026-11.pdf`](ai/pdf/cognitive-debt-order-matters-2026-11.pdf) | AI 帮你写完之后，大脑那部分没有被点亮 | 4 | 938 KB |
 | [`cognitive-debt.pdf`](ai/pdf/cognitive-debt.pdf) | 省下来的时间进了当期，欠下的能力四个月后才到账 | 4 | 823 KB |
 | [`context-is-a-file-2026-11.pdf`](ai/pdf/context-is-a-file-2026-11.pdf) | 上下文不是内存，是文件 | 5 | 1008 KB |
-| [`deliberate-practice-variance-2026-12.pdf`](ai/pdf/deliberate-practice-variance-2026-12.pdf) | 一万小时错在「时长」，不在「刻意练习」 | 6 | 1010 KB |
 | [`deloitte-25-percent-production-2026-12.pdf`](ai/pdf/deloitte-25-percent-production-2026-12.pdf) | 25% 投产，54% 说下季度就投——取消发生在组织那一侧 | 5 | 929 KB |
 | [`failure-rates-not-capabilities-2026-12.pdf`](ai/pdf/failure-rates-not-capabilities-2026-12.pdf) | 41% 到 86.7%：多智能体的失败率，比它的能力更稳定 | 6 | 1115 KB |
 | [`five-roles-fourteen-deaths-2026-12.pdf`](ai/pdf/five-roles-fourteen-deaths-2026-12.pdf) | 五个角色，十四种死法 | 4 | 988 KB |
@@ -60,11 +58,12 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`vram-90-compute-12-2026-12.pdf`](ai/pdf/vram-90-compute-12-2026-12.pdf) | 显存 90%，算力 12% | 5 | 988 KB |
 | [`who-owns-the-context-2026-12.pdf`](ai/pdf/who-owns-the-context-2026-12.pdf) | 上下文该归谁管 | 4 | 940 KB |
 
-## philosophy（6 篇）
+## philosophy（7 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
 | [`cajal-six-diseases-ai-era-2026-12.pdf`](philosophy/pdf/cajal-six-diseases-ai-era-2026-12.pdf) | 1897 年的六种「意志病」，AI 时代一种没少 | 5 | 1043 KB |
+| [`deliberate-practice-variance-2026-12.pdf`](philosophy/pdf/deliberate-practice-variance-2026-12.pdf) | 一万小时错在「时长」，不在「刻意练习」 | 6 | 1010 KB |
 | [`encoding-index-recall-2026-12.pdf`](philosophy/pdf/encoding-index-recall-2026-12.pdf) | 记不住，是因为索引没建在你脑子里 | 5 | 984 KB |
 | [`leadership-89-variance-denominator-2026-12.pdf`](philosophy/pdf/leadership-89-variance-denominator-2026-12.pdf) | 一个被传了十年的 89%，口径换了三次 | 4 | 880 KB |
 | [`mckinsey-89pct-misread-2026-10.pdf`](philosophy/pdf/mckinsey-89pct-misread-2026-10.pdf) | 89% 不是你以为的那个 89% | 3 | 609 KB |
@@ -78,10 +77,11 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`ontology-acceptance-card.pdf`](ontology/pdf/ontology-acceptance-card.pdf) | 本体验收题卡 | 6 | 1104 KB |
 | [`ontology-drawing-stage-2026-11.pdf`](ontology/pdf/ontology-drawing-stage-2026-11.pdf) | 你的本体项目，为什么停在画图阶段 | 7 | 779 KB |
 
-## low-carbon（1 篇）
+## low-carbon（2 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
+| [`cbam-verification-pressure-2026-12.pdf`](low-carbon/pdf/cbam-verification-pressure-2026-12.pdf) | CBAM 的碳价还很小，核查的压力已经到家门口 | 5 | 967 KB |
 | [`dpp-registry-battery-border-2026-12.pdf`](low-carbon/pdf/dpp-registry-battery-border-2026-12.pdf) | 没有注册号的电池，2 月起进不了关 | 4 | 961 KB |
 
 ## 口径
