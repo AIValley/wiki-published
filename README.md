@@ -2,11 +2,11 @@
 
 Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，`<vault>/pdf/` 是排版稿。生成源在本地 `/root/hermes-ws/output/hemingway/`。
 
-**4 个 vault · 55 篇 · 274 页 · 51.0 MB**　·　另有 56 份 Markdown
+**4 个 vault · 58 篇 · 290 页 · 54.0 MB**　·　另有 59 份 Markdown
 
 归属记录在 [`vault_map.json`](vault_map.json)，由 `sync_published.py` 维护。
 
-## ai（46 篇）
+## ai（49 篇）
 
 | 文件 | 标题 | 页 | 大小 |
 |---|---|---|---|
@@ -19,10 +19,12 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`alignment-is-a-clue-detector.pdf`](ai/pdf/alignment-is-a-clue-detector.pdf) | 一、0% 和 2.3% 之间，差的是什么 | 6 | 1087 KB |
 | [`api-77-percent-automation-2026-12.pdf`](ai/pdf/api-77-percent-automation-2026-12.pdf) | 企业 API 里 77% 是自动化，不是助手 | 5 | 933 KB |
 | [`build-not-buy-32pct.pdf`](ai/pdf/build-not-buy-32pct.pdf) | 先说反方：它测的是采购犹豫，不是替代率 | 4 | 817 KB |
+| [`cbam-verification-pressure-2026-12.pdf`](ai/pdf/cbam-verification-pressure-2026-12.pdf) | CBAM 的碳价还很小，核查的压力已经到家门口 | 5 | 967 KB |
 | [`claude-code-orange-book-review.pdf`](ai/pdf/claude-code-orange-book-review.pdf) | 不会写代码的人，靠AI做出了App Store第一：花叔的 Claude Code 橙皮书到底讲了什么 | 4 | 947 KB |
 | [`cognitive-debt-order-matters-2026-11.pdf`](ai/pdf/cognitive-debt-order-matters-2026-11.pdf) | AI 帮你写完之后，大脑那部分没有被点亮 | 4 | 938 KB |
 | [`cognitive-debt.pdf`](ai/pdf/cognitive-debt.pdf) | 省下来的时间进了当期，欠下的能力四个月后才到账 | 4 | 823 KB |
 | [`context-is-a-file-2026-11.pdf`](ai/pdf/context-is-a-file-2026-11.pdf) | 上下文不是内存，是文件 | 5 | 1008 KB |
+| [`deliberate-practice-variance-2026-12.pdf`](ai/pdf/deliberate-practice-variance-2026-12.pdf) | 一万小时错在「时长」，不在「刻意练习」 | 6 | 1010 KB |
 | [`deloitte-25-percent-production-2026-12.pdf`](ai/pdf/deloitte-25-percent-production-2026-12.pdf) | 25% 投产，54% 说下季度就投——取消发生在组织那一侧 | 5 | 929 KB |
 | [`failure-rates-not-capabilities-2026-12.pdf`](ai/pdf/failure-rates-not-capabilities-2026-12.pdf) | 41% 到 86.7%：多智能体的失败率，比它的能力更稳定 | 6 | 1115 KB |
 | [`five-roles-fourteen-deaths-2026-12.pdf`](ai/pdf/five-roles-fourteen-deaths-2026-12.pdf) | 五个角色，十四种死法 | 4 | 988 KB |
@@ -30,6 +32,7 @@ Hermes 成稿归档，按 vault 分目录：`<vault>/md/` 是 Markdown 原件，
 | [`gpu-idle-60-percent-2026-12.pdf`](ai/pdf/gpu-idle-60-percent-2026-12.pdf) | 十万张卡，六成算力在睡觉 | 6 | 1065 KB |
 | [`harness-cross-review-wechat-2026-10.pdf`](ai/pdf/harness-cross-review-wechat-2026-10.pdf) | 同一批 harness 论文，一半在报 +19pp，另一半证明这 19pp 带不走 | 8 | 977 KB |
 | [`harness-evolution-two-defenses.pdf`](ai/pdf/harness-evolution-two-defenses.pdf) | 先说反方：八项全涨，可能只是挑过 | 6 | 952 KB |
+| [`harness-source-study-0-of-11-2026-12.pdf`](ai/pdf/harness-source-study-0-of-11-2026-12.pdf) | 十一套 coding harness、四百万行源码：0 家用通用框架，0 家做代码向量检索 | 5 | 1018 KB |
 | [`judge-accepts-vague-answers-2026-11.pdf`](ai/pdf/judge-accepts-vague-answers-2026-11.pdf) | 评分器接受了 62.81% 的故意错答案 | 4 | 852 KB |
 | [`judge-is-a-tripwire-2026-11.pdf`](ai/pdf/judge-is-a-tripwire-2026-11.pdf) | judge 能分类，不能定位 | 5 | 1090 KB |
 | [`judge-reward-hacking-0-20-2026-12.pdf`](ai/pdf/judge-reward-hacking-0-20-2026-12.pdf) | 评审通过率 0.72 → 0.94，真实准确率始终停在 0.20 | 5 | 975 KB |
